@@ -88,7 +88,7 @@ void main() {
 
   group('product screen 6-B motion', () {
     // One ThemeData instance: a fresh one per pump would start AnimatedTheme.
-    final ThemeData theme = XkTactileTheme.themeData(Brightness.light);
+    final ThemeData theme = XkDsTheme.themeData(Brightness.light);
     Widget host({required bool reduce, required Widget child}) {
       return MaterialApp(
         theme: theme,
@@ -111,13 +111,13 @@ void main() {
         .opacity
         .value;
 
-    testWidgets('XkTactileRouteFade: 180 ms opacity once', (
+    testWidgets('XkDsRouteFade: 180 ms opacity once', (
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(
         host(
           reduce: false,
-          child: const XkTactileRouteFade(child: Text('view')),
+          child: const XkDsRouteFade(child: Text('view')),
         ),
       );
       expect(tester.hasRunningAnimations, isTrue);
@@ -127,16 +127,16 @@ void main() {
       await tester.pump(const Duration(milliseconds: 91));
       expect(opacityOf(tester), 1);
       expect(tester.hasRunningAnimations, isFalse);
-      expect(XkTactileRouteFade.routeFadeCurve, const Cubic(0.2, 0, 0, 1));
+      expect(XkDsRouteFade.routeFadeCurve, const Cubic(0.2, 0, 0, 1));
     });
 
-    testWidgets('XkTactileRouteFade: reduced motion shows at once', (
+    testWidgets('XkDsRouteFade: reduced motion shows at once', (
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(
         host(
           reduce: true,
-          child: const XkTactileRouteFade(child: Text('view')),
+          child: const XkDsRouteFade(child: Text('view')),
         ),
       );
       expect(tester.hasRunningAnimations, isFalse);

@@ -3,7 +3,7 @@ import 'package:xerkonix_design_system_example/main.dart';
 
 void main() {
   testWidgets('Example should render the component matrix', (tester) async {
-    await tester.pumpWidget(const TACTILEExampleApp());
+    await tester.pumpWidget(const DSExampleApp());
     await tester.pump();
 
     expect(find.text('더 명확한 가능성을 만듭니다.'), findsOneWidget);
@@ -15,7 +15,7 @@ void main() {
   testWidgets('Example should render select, tabs, and dialog copy', (
     tester,
   ) async {
-    await tester.pumpWidget(const TACTILEExampleApp());
+    await tester.pumpWidget(const DSExampleApp());
     await tester.pump();
 
     expect(find.text('수집'), findsWidgets);

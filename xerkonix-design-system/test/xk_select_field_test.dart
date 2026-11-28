@@ -2,7 +2,7 @@
 //
 // #28 에서 값 key(ValueKey(value))를 지웠다. 그 뒤로는 DropdownButtonFormField 가 바뀐
 // initialValue 를 didUpdateWidget 에서 스스로 반영한다. 키보드로 고르는 경로는
-// xk_tactile_controls_keyboard_test.dart 가 보고, 여기서는 부모가 값을 바꾸는 경로를 본다:
+// xk_ds_controls_keyboard_test.dart 가 보고, 여기서는 부모가 값을 바꾸는 경로를 본다:
 // 'a' → 'b' → null → 'a'. 필드 상태 객체가 그대로인지(다시 마운트하지 않는지)도 본다.
 
 import 'package:flutter/material.dart';
@@ -43,7 +43,7 @@ void main() {
     final GlobalKey<_HostState> host = GlobalKey<_HostState>();
     await tester.pumpWidget(
       MaterialApp(
-        theme: XkTactileTheme.themeData(Brightness.light),
+        theme: XkDsTheme.themeData(Brightness.light),
         home: Scaffold(body: _Host(key: host)),
       ),
     );

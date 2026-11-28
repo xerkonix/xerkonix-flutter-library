@@ -137,7 +137,7 @@ def write(source: Path, license_path: Path) -> int:
                 "",
                 f"Manufacturer (name ID 8 / OS/2 vendor {VENDOR_ID}): {MANUFACTURER}; designer (ID 9) unchanged.",
                 f"Flutter registers it as family \"{FAMILY}\" via FontLoader",
-                "(tactile_fonts.dart). Consume copies: tools/sync_tactile_fonts.py.",
+                "(ds_fonts.dart). Consume copies: tools/sync_ds_fonts.py.",
             ]
         )
         + "\n",

@@ -94,7 +94,7 @@ async function json(url) {
 }
 
 const dbgPort = Number(process.env.CDP_PORT || 9336);
-const chromeDir = mkdtempSync(join(tmpdir(), 'tactile-chrome-'));
+const chromeDir = mkdtempSync(join(tmpdir(), 'ds-chrome-'));
 const chromeProc = spawn(
   chrome,
   [

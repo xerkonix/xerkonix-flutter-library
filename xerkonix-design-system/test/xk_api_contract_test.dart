@@ -54,10 +54,10 @@ void main() {
         ),
       ),
     );
-    final XkTactileSurface surface = tester.widget<XkTactileSurface>(
-      find.byType(XkTactileSurface),
+    final XkDsSurface surface = tester.widget<XkDsSurface>(
+      find.byType(XkDsSurface),
     );
-    expect(surface.role, XkTactileSurfaceRole.information);
+    expect(surface.role, XkDsSurfaceRole.information);
     expect(surface.fill, bg);
     expect(surface.borderColor, bd);
   });
@@ -157,10 +157,10 @@ void main() {
       );
       await tester.pump();
       expect(tester.takeException(), isNull);
-      final XkTactileSurface surface = tester.widget<XkTactileSurface>(
-        find.byType(XkTactileSurface),
+      final XkDsSurface surface = tester.widget<XkDsSurface>(
+        find.byType(XkDsSurface),
       );
-      expect(surface.role, XkTactileSurfaceRole.information);
+      expect(surface.role, XkDsSurfaceRole.information);
       expect(surface.radius, isA<BorderRadiusDirectional>());
       final ClipRRect clip = tester.widget<ClipRRect>(
         find.descendant(
@@ -246,10 +246,10 @@ void main() {
       ),
     );
     final DecoratedBox fill = tester.widget(
-      find.byKey(const ValueKey<String>('xk-tactile-primary-fill')),
+      find.byKey(const ValueKey<String>('xk-ds-primary-fill')),
     );
     final BoxDecoration d = fill.decoration as BoxDecoration;
-    expect(d.color, XkTactileTokens.light.primaryBase);
+    expect(d.color, XkDsTokens.light.primaryBase);
     expect(d.gradient, isNull);
     expect(d.boxShadow, isEmpty);
     expect(find.byKey(const ValueKey<String>('xk-gem-fill')), findsNothing);
@@ -411,7 +411,7 @@ void main() {
 
   group('product screen v4 widgets', () {
     Widget app(Brightness b, Widget child) => MaterialApp(
-      theme: XkTactileTheme.themeData(b),
+      theme: XkDsTheme.themeData(b),
       home: Scaffold(body: Center(child: child)),
     );
 
@@ -419,12 +419,12 @@ void main() {
       testWidgets('primary button paints the theme monochrome pair ($b)', (
         WidgetTester tester,
       ) async {
-        final XkTactileTokens t = XkTactileTokens.of(b);
+        final XkDsTokens t = XkDsTokens.of(b);
         await tester.pumpWidget(
-          app(b, XkTactilePrimaryButton(onPressed: () {}, child: const Text('go'))),
+          app(b, XkDsPrimaryButton(onPressed: () {}, child: const Text('go'))),
         );
         final DecoratedBox fill = tester.widget<DecoratedBox>(
-          find.byKey(const ValueKey<String>('xk-tactile-primary-fill')),
+          find.byKey(const ValueKey<String>('xk-ds-primary-fill')),
         );
         expect((fill.decoration as BoxDecoration).color, t.primaryBase);
         final TextStyle style = DefaultTextStyle.of(
@@ -434,27 +434,27 @@ void main() {
       });
     }
 
-    testWidgets('XkTactileHumanReview paints the review wash and edge', (
+    testWidgets('XkDsHumanReview paints the review wash and edge', (
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(
         app(
           Brightness.dark,
-          const XkTactileHumanReview(child: Text('확인 필요 · 금액 차이')),
+          const XkDsHumanReview(child: Text('확인 필요 · 금액 차이')),
         ),
       );
       final DecoratedBox box = tester.widget<DecoratedBox>(
-        find.byKey(const ValueKey<String>('xk-tactile-human-review')),
+        find.byKey(const ValueKey<String>('xk-ds-human-review')),
       );
       final BoxDecoration d = box.decoration as BoxDecoration;
-      expect(d.color, XkTactileTokens.dark.humanReviewSurface);
+      expect(d.color, XkDsTokens.dark.humanReviewSurface);
       expect(
         (d.border! as Border).top.color,
-        XkTactileTokens.dark.humanReviewBorder,
+        XkDsTokens.dark.humanReviewBorder,
       );
     });
 
-    testWidgets('XkTactileButton text and quiet keep their light faces', (
+    testWidgets('XkDsButton text and quiet keep their light faces', (
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(
@@ -463,13 +463,13 @@ void main() {
           Column(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              XkTactileButton(
-                kind: XkTactileButtonKind.text,
+              XkDsButton(
+                kind: XkDsButtonKind.text,
                 onPressed: () {},
                 child: const Text('text'),
               ),
-              XkTactileButton(
-                kind: XkTactileButtonKind.quiet,
+              XkDsButton(
+                kind: XkDsButtonKind.quiet,
                 onPressed: () {},
                 child: const Text('quiet'),
               ),
@@ -481,33 +481,33 @@ void main() {
         final TextStyle style = DefaultTextStyle.of(
           tester.element(find.text(label)),
         ).style;
-        expect(style.color, XkTactileTokens.light.ink, reason: label);
+        expect(style.color, XkDsTokens.light.ink, reason: label);
         expect(style.decoration, isNot(TextDecoration.underline));
       }
       final BoxDecoration quiet =
           tester
                   .widget<DecoratedBox>(
-                    find.byKey(const ValueKey<String>('xk-tactile-quiet-fill')),
+                    find.byKey(const ValueKey<String>('xk-ds-quiet-fill')),
                   )
                   .decoration
               as BoxDecoration;
       expect(
         (quiet.border! as Border).top.color,
-        XkTactileTokens.light.secondaryBorder,
+        XkDsTokens.light.secondaryBorder,
       );
     });
 
-    for (final XkTactileEmphasisDarkKind kind in XkTactileEmphasisDarkKind.values) {
-      testWidgets('XkTactileEmphasisDark ${kind.name}: dark token block inside, '
+    for (final XkDsEmphasisDarkKind kind in XkDsEmphasisDarkKind.values) {
+      testWidgets('XkDsEmphasisDark ${kind.name}: dark token block inside, '
           'light page outside', (WidgetTester tester) async {
-        final XkTactileTokens dark = XkTactileTokens.dark;
+        final XkDsTokens dark = XkDsTokens.dark;
         late Brightness inner;
         await tester.pumpWidget(
           app(
             Brightness.light,
             SizedBox(
               width: 600,
-              child: XkTactileEmphasisDark(
+              child: XkDsEmphasisDark(
                 kind: kind,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -518,7 +518,7 @@ void main() {
                     Builder(
                       builder: (BuildContext context) {
                         inner = Theme.of(context).brightness;
-                        return XkTactilePrimaryButton(
+                        return XkDsPrimaryButton(
                           onPressed: () {},
                           child: const Text('go'),
                         );
@@ -532,10 +532,10 @@ void main() {
         );
         expect(inner, Brightness.dark);
         final DecoratedBox box = tester.widget<DecoratedBox>(
-          find.byKey(ValueKey<String>('xk-tactile-emphasis-dark-${kind.name}')),
+          find.byKey(ValueKey<String>('xk-ds-emphasis-dark-${kind.name}')),
         );
         expect((box.decoration as BoxDecoration).color, dark.canvas);
-        expect(dark.canvas, XkTactileTokens.dark.canvas);
+        expect(dark.canvas, XkDsTokens.dark.canvas);
         expect(
           DefaultTextStyle.of(tester.element(find.text('band'))).style.color,
           dark.ink,
@@ -546,7 +546,7 @@ void main() {
         );
         // The primary button inverts through the dark block: light face, ink label.
         final DecoratedBox fill = tester.widget<DecoratedBox>(
-          find.byKey(const ValueKey<String>('xk-tactile-primary-fill')),
+          find.byKey(const ValueKey<String>('xk-ds-primary-fill')),
         );
         expect((fill.decoration as BoxDecoration).color, dark.primaryBase);
         expect(dark.primaryBase, const Color(0xFFF5F5F5));
@@ -563,14 +563,14 @@ void main() {
         final Padding pad = tester.widget<Padding>(
           find
               .descendant(
-                of: find.byType(XkTactileEmphasisDark),
+                of: find.byType(XkDsEmphasisDark),
                 matching: find.byType(Padding),
               )
               .first,
         );
         expect(
           pad.padding,
-          kind == XkTactileEmphasisDarkKind.canvasFocus
+          kind == XkDsEmphasisDarkKind.canvasFocus
               ? const EdgeInsets.all(24)
               : const EdgeInsets.symmetric(vertical: 32, horizontal: 30),
         );
@@ -581,16 +581,16 @@ void main() {
       WidgetTester tester,
     ) async {
       // The retired widgets must not come back under the old names; a plain
-      // panel head is XkTactileSurface like any other card.
+      // panel head is XkDsSurface like any other card.
       await tester.pumpWidget(
         app(
           Brightness.light,
-          const XkTactileSurface(child: Text('head')),
+          const XkDsSurface(child: Text('head')),
         ),
       );
-      expect(find.byType(XkTactileSurface), findsOneWidget);
+      expect(find.byType(XkDsSurface), findsOneWidget);
       expect(
-        XkTactileAppSurface.light.toString(),
+        XkDsAppSurface.light.toString(),
         isNot(contains('appIntro')),
       );
     });

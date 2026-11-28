@@ -1,7 +1,7 @@
-// TACTILE tokens.css ↔ 라이브러리 토큰 대조.
+// DS tokens.css ↔ 라이브러리 토큰 대조.
 //
 // 이 패키지에는 tokens.css → Dart 코드젠이 없다. 값은
-//   1) tactile-design `tools/sync_consumers.py` 가 fixture 로 복사하고
+//   1) ds-design `tools/sync_consumers.py` 가 fixture 로 복사하고
 //   2) `lib/src/palette/color.dart` 를 그 파일과 손으로 맞춘 뒤
 //   3) 이 테스트가 CSS 를 읽어 상수와 대조한다.
 // 초안 hex 를 여기나 color.dart 에 미리 넣지 않는다. 계약 헤더가 바뀌면

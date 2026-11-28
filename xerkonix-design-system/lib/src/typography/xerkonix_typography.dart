@@ -1,23 +1,23 @@
 import 'package:flutter/painting.dart';
 
-import '../tactile/tactile_fonts.dart';
+import '../ds/ds_fonts.dart';
 import 'typo_constants.dart';
 
-/// UI face is the stack loadable fallback [XkTactileFonts.family].
+/// UI face is the stack loadable fallback [XkDsFonts.family].
 /// Pretendard remains a named public API (Office / legacy aliases).
 class XkFont {
   XkFont._();
 
-  static const String sans = XkTactileFonts.family;
-  static const String serif = XkTactileFonts.family;
-  static const String mono = XkTactileFonts.family;
+  static const String sans = XkDsFonts.family;
+  static const String serif = XkDsFonts.family;
+  static const String mono = XkDsFonts.family;
 }
 
 class XkTypo {
   XkTypo._();
 
   static const List<String> _sansFallback = [
-    XkTactileFonts.family,
+    XkDsFonts.family,
   ];
 
   static TextStyle _sans({
@@ -27,11 +27,11 @@ class XkTypo {
     double letterSpacing = 0,
   }) {
     return TextStyle(
-      fontFamily: XkTactileFonts.family,
+      fontFamily: XkDsFonts.family,
       fontFamilyFallback: _sansFallback,
       fontSize: size,
       fontWeight: weight,
-      fontVariations: XkTactileFonts.variations(weight.value.toDouble()),
+      fontVariations: XkDsFonts.variations(weight.value.toDouble()),
       height: height,
       letterSpacing: letterSpacing,
     );
@@ -52,11 +52,11 @@ class XkTypo {
     double letterSpacing = 0,
   }) {
     return TextStyle(
-      fontFamily: XkTactileFonts.family,
+      fontFamily: XkDsFonts.family,
       fontFamilyFallback: _sansFallback,
       fontSize: size,
       fontWeight: weight,
-      fontVariations: XkTactileFonts.variations(weight.value.toDouble()),
+      fontVariations: XkDsFonts.variations(weight.value.toDouble()),
       height: height,
       letterSpacing: letterSpacing,
       fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
@@ -146,7 +146,7 @@ class XkTypo {
     height: 1.35,
   );
 
-  /// Ops-screen page title — TACTILE v2.2 `--fs-page-title` (28/36, 명조 600).
+  /// Ops-screen page title — DS v2.2 `--fs-page-title` (28/36, 명조 600).
   ///
   /// 어드민·콘솔 같은 운영 화면은 마케팅 사다리와 별도 계약을 갖는다. 이 단은
   /// "제목이 검색창·도구에 눌리지 않게" 하는 최소 계약이고, 화면 구조는
@@ -233,9 +233,9 @@ class M3Typo {
 
   static TextStyle _m3(double size, FontWeight weight) {
     return TextStyle(
-      fontFamily: XkTactileFonts.family,
+      fontFamily: XkDsFonts.family,
       fontFamilyFallback: const [
-        XkTactileFonts.family,
+        XkDsFonts.family,
       ],
       fontSize: size,
       fontWeight: weight,
@@ -286,7 +286,7 @@ TextStyle _familyStyle({
     package: package.isEmpty ? null : package,
     fontSize: fontSize,
     fontWeight: weight,
-    fontVariations: XkTactileFonts.variations(weight.value.toDouble()),
+    fontVariations: XkDsFonts.variations(weight.value.toDouble()),
   );
 }
 
@@ -511,8 +511,8 @@ class XkSansKr {
   XkSansKr._();
 
   /// Named public API. Face is the bundled XK Sans KR (Modified Version of
-  /// Pretendard Variable, [XkTactileFonts]) — tokens v4.1 `--font`.
-  static const String fontFamily = XkTactileFonts.family;
+  /// Pretendard Variable, [XkDsFonts]) — tokens v4.1 `--font`.
+  static const String fontFamily = XkDsFonts.family;
   static const String package = '';
 
   static TextStyle thin({required double fontSize}) => _familyStyle(

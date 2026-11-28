@@ -33,7 +33,7 @@ void main() {
       expect(XkColor.ink3, isA<Color>());
     });
 
-    test('XkColor should have TACTILE semantic tokens', () {
+    test('XkColor should have DS semantic tokens', () {
       expect(XkColor.canvas, isA<Color>());
       expect(XkColor.groundHi, isA<Color>());
       expect(XkColor.ink, isA<Color>());
@@ -96,7 +96,7 @@ void main() {
       expect(XkColor.cool, isA<Color>());
       expect(XkColor.darkWarm, isA<Color>());
       expect(XkColor.darkCool, isA<Color>());
-      // 2026-07-27 TACTILE 계약 WCAG AA 승급 값. 옛 값(#C65F45 / #7B84C4)은
+      // 2026-07-27 DS 계약 WCAG AA 승급 값. 옛 값(#C65F45 / #7B84C4)은
       // bg 대비 3.3:1 대로 본문 텍스트 기준 미달이었다.
       expect(XkColor.warm.toARGB32(), 0xFFB8503A);
       expect(XkColor.cool.toARGB32(), 0xFF3E6B8F);
@@ -135,27 +135,27 @@ void main() {
       expect(XkLightTheme.themeData.useMaterial3, true);
     });
 
-    test('selected switch and checkbox fill use tactile control-on', () {
+    test('selected switch and checkbox fill use ds control-on', () {
       const Set<WidgetState> on = <WidgetState>{WidgetState.selected};
       expect(
         XkLightTheme.themeData.switchTheme.trackColor!.resolve(on),
-        XkTactileTokens.light.controlOn,
+        XkDsTokens.light.controlOn,
       );
       expect(
         XkDarkTheme.themeData.switchTheme.trackColor!.resolve(on),
-        XkTactileTokens.dark.controlOn,
+        XkDsTokens.dark.controlOn,
       );
       expect(
         XkLightTheme.themeData.checkboxTheme.fillColor!.resolve(on),
-        XkTactileTokens.light.controlOn,
+        XkDsTokens.light.controlOn,
       );
       expect(
         XkDarkTheme.themeData.checkboxTheme.fillColor!.resolve(on),
-        XkTactileTokens.dark.controlOn,
+        XkDsTokens.dark.controlOn,
       );
     });
 
-    test('public theme input chrome is tactile (no aqua outline)', () {
+    test('public theme input chrome is ds (no aqua outline)', () {
       expect(
         XkLightTheme.themeData.inputDecorationTheme.focusedBorder,
         InputBorder.none,
@@ -173,15 +173,15 @@ void main() {
     test('public theme primary is ice, not aqua or inverse', () {
       expect(
         XkLightTheme.themeData.colorScheme.primary,
-        XkTactileTokens.light.primaryBase,
+        XkDsTokens.light.primaryBase,
       );
       expect(
         XkLightTheme.themeData.colorScheme.onPrimary,
-        XkTactileTokens.light.primaryText,
+        XkDsTokens.light.primaryText,
       );
       expect(
         XkDarkTheme.themeData.colorScheme.primary,
-        XkTactileTokens.dark.primaryBase,
+        XkDsTokens.dark.primaryBase,
       );
       expect(XkColor.surfaceInverse, const Color(0xFF000000));
       expect(
@@ -194,11 +194,11 @@ void main() {
       );
       expect(
         XkLightTheme.themeData.scaffoldBackgroundColor,
-        XkTactileTokens.light.canvas,
+        XkDsTokens.light.canvas,
       );
       expect(
         XkDarkTheme.themeData.scaffoldBackgroundColor,
-        XkTactileTokens.dark.canvas,
+        XkDsTokens.dark.canvas,
       );
       expect(
         XkDarkTheme.themeData.scaffoldBackgroundColor,
@@ -206,7 +206,7 @@ void main() {
       );
       expect(
         XkLightTheme.themeData.cardTheme.color,
-        XkTactileTokens.light.panelFill,
+        XkDsTokens.light.panelFill,
       );
     });
 
@@ -409,7 +409,7 @@ void main() {
       expect(find.text('시작하기'), findsWidgets);
     });
 
-    testWidgets('XkButton.primary uses TACTILE ice, not inverse or aqua', (
+    testWidgets('XkButton.primary uses DS ice, not inverse or aqua', (
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(
@@ -425,7 +425,7 @@ void main() {
       );
       expect(find.text('시작하기'), findsOneWidget);
       expect(
-        find.byKey(const ValueKey<String>('xk-tactile-primary-fill')),
+        find.byKey(const ValueKey<String>('xk-ds-primary-fill')),
         findsOneWidget,
       );
       final bool hasInverseFill = tester
@@ -470,23 +470,23 @@ void main() {
       await tester.pump();
     }
 
-    testWidgets('light focus ring is tactile outline, not aqua gem', (
+    testWidgets('light focus ring is ds outline, not aqua gem', (
       WidgetTester tester,
     ) async {
       await focusPrimary(tester, theme: XkLightTheme.themeData);
       expect(
-        find.byKey(const ValueKey<String>('xk-tactile-primary-focus-ring')),
+        find.byKey(const ValueKey<String>('xk-ds-primary-focus-ring')),
         findsOneWidget,
       );
-      expect(find.byKey(const ValueKey<String>('xk-tactile-primary-fill')), findsOneWidget);
+      expect(find.byKey(const ValueKey<String>('xk-ds-primary-fill')), findsOneWidget);
     });
 
-    testWidgets('dark focus ring is tactile outline, not dark aqua', (
+    testWidgets('dark focus ring is ds outline, not dark aqua', (
       WidgetTester tester,
     ) async {
       await focusPrimary(tester, theme: XkDarkTheme.themeData);
       expect(
-        find.byKey(const ValueKey<String>('xk-tactile-primary-focus-ring')),
+        find.byKey(const ValueKey<String>('xk-ds-primary-focus-ring')),
         findsOneWidget,
       );
     });

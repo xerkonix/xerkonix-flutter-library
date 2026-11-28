@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../motion/xerkonix_motion.dart';
 import '../palette/color.dart';
-import '../tactile/tactile_button.dart';
-import '../tactile/tactile_primary_button.dart';
+import '../ds/ds_button.dart';
+import '../ds/ds_primary_button.dart';
 
-/// XERKONIX buttons. Primary / former gem factories = TACTILE
+/// XERKONIX buttons. Primary / former gem factories = DS
 /// `.btn.btn-primary`. Support / tonal / outline / text = `.btn-secondary`
 /// / `.btn-quiet` / `.btn-text`. No aqua gem path.
 class XkButton extends StatelessWidget {
@@ -307,28 +307,28 @@ class XkButton extends StatelessWidget {
         buttonType == ButtonType.point ||
         buttonType == ButtonType.pointElevated ||
         buttonType == ButtonType.brand) {
-      return XkTactilePrimaryButton(
+      return XkDsPrimaryButton(
         onPressed: onPressed,
         expanded: expanded,
         child: child,
       );
     }
     if (buttonType == ButtonType.semantic || semanticColor != null) {
-      return XkTactileButton(
+      return XkDsButton(
         onPressed: onPressed,
         expanded: expanded,
-        kind: XkTactileButtonKind.secondary,
+        kind: XkDsButtonKind.secondary,
         semanticFill: _resolvedSemanticFill(context),
         semanticRole: _semanticRoleName,
         child: child,
       );
     }
-    final XkTactileButtonKind kind = switch (buttonType) {
-      ButtonType.outline || ButtonType.pointOutline => XkTactileButtonKind.quiet,
-      ButtonType.pointText => XkTactileButtonKind.text,
-      _ => XkTactileButtonKind.secondary,
+    final XkDsButtonKind kind = switch (buttonType) {
+      ButtonType.outline || ButtonType.pointOutline => XkDsButtonKind.quiet,
+      ButtonType.pointText => XkDsButtonKind.text,
+      _ => XkDsButtonKind.secondary,
     };
-    return XkTactileButton(
+    return XkDsButton(
       onPressed: onPressed,
       expanded: expanded,
       kind: kind,

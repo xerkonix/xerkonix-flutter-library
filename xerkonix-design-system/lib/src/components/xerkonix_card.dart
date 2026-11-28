@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../palette/color.dart';
 import '../shape/xerkonix_shape.dart';
-import '../tactile/tactile_surface.dart';
+import '../ds/ds_surface.dart';
 import '../typography/xerkonix_typography.dart';
 
 /// Metric/Status/Summary card on the information surface, not `.glass`.
@@ -40,8 +40,8 @@ class XkInfoCard extends StatelessWidget {
     final titleColor = isDark ? XkColor.darkInk : XkColor.ink;
     final bodyColor = isDark ? XkColor.darkInk : XkColor.ink;
 
-    return XkTactileSurface(
-      role: XkTactileSurfaceRole.information,
+    return XkDsSurface(
+      role: XkDsSurfaceRole.information,
       padding: padding,
       fill: backgroundColor,
       borderColor: borderColor,

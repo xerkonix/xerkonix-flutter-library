@@ -14,7 +14,7 @@ Widget _harness({
 
 BoxDecoration _fillOf(WidgetTester tester, String role) {
   final DecoratedBox box = tester.widget<DecoratedBox>(
-    find.byKey(ValueKey<String>('xk-tactile-semantic-$role-fill')),
+    find.byKey(ValueKey<String>('xk-ds-semantic-$role-fill')),
   );
   return box.decoration as BoxDecoration;
 }
@@ -45,14 +45,14 @@ void main() {
     expect(_fillOf(tester, 'info').color, XkColor.ink2);
 
     final DecoratedBox secondary = tester.widget<DecoratedBox>(
-      find.byKey(const ValueKey<String>('xk-tactile-secondary-fill')),
+      find.byKey(const ValueKey<String>('xk-ds-secondary-fill')),
     );
     final Color? secondaryFill =
         (secondary.decoration as BoxDecoration).color;
     expect(_fillOf(tester, 'success').color, isNot(secondaryFill));
     expect(_fillOf(tester, 'error').color, isNot(secondaryFill));
-    expect(_fillOf(tester, 'success').color, isNot(XkTactileTokens.light.secondaryFill));
-    expect(_fillOf(tester, 'error').color, isNot(XkTactileTokens.light.ice));
+    expect(_fillOf(tester, 'success').color, isNot(XkDsTokens.light.secondaryFill));
+    expect(_fillOf(tester, 'error').color, isNot(XkDsTokens.light.ice));
   });
 
   testWidgets('dark semantic factories use dark meaning colors', (

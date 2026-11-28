@@ -6,7 +6,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:xerkonix_design_system/xerkonix_design_system.dart';
 
-const Key _fillKey = ValueKey<String>('xk-tactile-primary-fill');
+const Key _fillKey = ValueKey<String>('xk-ds-primary-fill');
 const Key _captureKey = ValueKey<String>('primary-capture');
 
 Widget _harness(Brightness brightness) {
@@ -15,7 +15,7 @@ Widget _harness(Brightness brightness) {
         ? XkDarkTheme.themeData
         : XkLightTheme.themeData,
     home: Scaffold(
-      backgroundColor: XkTactileTokens.of(brightness).canvas,
+      backgroundColor: XkDsTokens.of(brightness).canvas,
       body: Row(
         children: <Widget>[
           RepaintBoundary(
@@ -66,7 +66,7 @@ void main() {
     ) async {
       await tester.pumpWidget(_harness(brightness));
       await tester.pumpAndSettle();
-      final XkTactileTokens tokens = XkTactileTokens.of(brightness);
+      final XkDsTokens tokens = XkDsTokens.of(brightness);
       final DecoratedBox fill = tester.widget(find.byKey(_fillKey));
       final BoxDecoration decoration = fill.decoration as BoxDecoration;
       expect(decoration.color, tokens.primaryBase);

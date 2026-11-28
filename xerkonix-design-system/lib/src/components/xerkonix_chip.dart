@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../palette/color.dart';
 import '../shape/xerkonix_shape.dart';
-import '../tactile/tactile_surface.dart';
-import '../tactile/tactile_tokens.dart';
+import '../ds/ds_surface.dart';
+import '../ds/ds_tokens.dart';
 import '../typography/xerkonix_typography.dart';
 import 'xerkonix_glass.dart';
 
@@ -91,7 +91,7 @@ class _XkChoiceState extends State<_XkChoice> {
   @override
   Widget build(BuildContext context) {
     final Brightness b = Theme.of(context).brightness;
-    final XkTactileTokens t = XkTactileTokens.of(b);
+    final XkDsTokens t = XkDsTokens.of(b);
     final bool on = widget.selected;
     final bool enabled = widget.onTap != null;
     final Widget face = DecoratedBox(
@@ -99,7 +99,7 @@ class _XkChoiceState extends State<_XkChoice> {
       decoration: BoxDecoration(
         color: on ? t.selectedFill : null,
         borderRadius: XkRadius.tagBorderRadius,
-        border: XkTactileEdge(color: on ? t.controlOn : t.secondaryBorder),
+        border: XkDsEdge(color: on ? t.controlOn : t.secondaryBorder),
       ),
       child: Padding(
         padding: widget.padding,
@@ -136,11 +136,11 @@ class _XkChoiceState extends State<_XkChoice> {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: widget.onTap,
-          child: XkTactileFocusRing(
+          child: XkDsFocusRing(
             show: _focus && enabled,
             color: t.focusRing,
             borderRadius: XkRadius.tagBorderRadius,
-            offset: XkTactileTokens.controlFocusRingOffset,
+            offset: XkDsTokens.controlFocusRingOffset,
             ringKey: const ValueKey<String>('xk-chip-choice-focus-ring'),
             child: face,
           ),

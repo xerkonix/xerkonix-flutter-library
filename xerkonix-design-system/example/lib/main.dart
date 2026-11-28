@@ -7,20 +7,20 @@ import 'app_surface_page.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const TACTILEExampleApp());
+  runApp(const DSExampleApp());
   WidgetsBinding.instance.addPostFrameCallback((_) {
-    unawaited(XkTactileFonts.ensureLoaded());
+    unawaited(XkDsFonts.ensureLoaded());
   });
 }
 
-class TACTILEExampleApp extends StatefulWidget {
-  const TACTILEExampleApp({super.key});
+class DSExampleApp extends StatefulWidget {
+  const DSExampleApp({super.key});
 
   @override
-  State<TACTILEExampleApp> createState() => TACTILEExampleAppState();
+  State<DSExampleApp> createState() => DSExampleAppState();
 }
 
-class TACTILEExampleAppState extends State<TACTILEExampleApp> {
+class DSExampleAppState extends State<DSExampleApp> {
   bool _isDark = false;
 
   @override
@@ -197,7 +197,7 @@ class ComponentMatrixPageState extends State<ComponentMatrixPage> {
                             const SizedBox(height: 32),
                             Center(
                               child: Text(
-                                'XERKONIX Design System · TACTILE',
+                                'XERKONIX Design System · DS',
                                 style: XkTypo.metaMono.copyWith(fontSize: 12),
                               ),
                             ),

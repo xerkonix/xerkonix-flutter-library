@@ -1,5 +1,5 @@
 name: xerkonix_design_system
-description: Flutter design system package for XERKONIX TACTILE tokens, themes, typography, and components.
+description: Flutter design system package for XERKONIX DS tokens, themes, typography, and components.
 version: 4.8.0
 repository: https://github.com/xerkonix/xerkonix-flutter-library/tree/main/xerkonix-design-system
 issue_tracker: https://github.com/xerkonix/xerkonix-flutter-library/issues
@@ -20,7 +20,7 @@ dev_dependencies:
 
 flutter:
   # Stack face is XK Sans KR (Pretendard Variable KS X 1001 subset, ~0.8MB)
-  # via FontLoader (tactile_fonts.dart). Not FontManifest — first paint does
+  # via FontLoader (ds_fonts.dart). Not FontManifest — first paint does
   # not wait for it. Generated: tools/build_pretendard_subset.py.
   assets:
     - lib/fonts/xk_sans_kr/XKSansKR-ksx1001-w400-600.ttf

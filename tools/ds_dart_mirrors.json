@@ -1,0 +1,27 @@
+{
+  "$comment": "Official Flutter DS Dart widget copies. Owner is this repo. Not tools/ds_gate.json (CSS fixtures only).",
+  "source": "xerkonix-design-system/lib/src/ds",
+  "files": [
+    "ds.dart",
+    "ds_app_surface.dart",
+    "ds_button.dart",
+    "ds_company_wordmark.dart",
+    "ds_controls.dart",
+    "ds_field.dart",
+    "ds_fonts.dart",
+    "ds_plate.dart",
+    "ds_primary_button.dart",
+    "ds_surface.dart",
+    "ds_theme.dart",
+    "ds_tokens.dart",
+    "ds_type.dart"
+  ],
+  "consumers": {
+    "concierge": [
+      "concierge_app/lib/src/ds"
+    ],
+    "xerkonix-project-boilerplate": [
+      "client-boilerplate/flutter/lib/src/ds"
+    ]
+  }
+}

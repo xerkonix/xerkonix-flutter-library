@@ -72,7 +72,7 @@ List<int> _pxAt(
 }
 
 Future<void> _loadFonts() async {
-  await XkTactileFonts.ensureLoaded();
+  await XkDsFonts.ensureLoaded();
 
   final List<String> roots = <String>[
     Platform.environment['FLUTTER_ROOT'] ?? '',
@@ -148,7 +148,7 @@ void main() {
     expect(find.text('Warning'), findsOneWidget);
     expect(find.text('Error'), findsOneWidget);
     expect(find.text('Info'), findsOneWidget);
-    expect(find.byType(XkTactileField), findsWidgets);
+    expect(find.byType(XkDsField), findsWidgets);
     expect(
       find.descendant(
         of: find.byType(XkTextInputField),
@@ -158,13 +158,13 @@ void main() {
     );
     expect(
       tester.widget<DecoratedBox>(
-        find.byKey(const ValueKey<String>('xk-tactile-semantic-success-fill')),
+        find.byKey(const ValueKey<String>('xk-ds-semantic-success-fill')),
       ).decoration,
       isA<BoxDecoration>().having((BoxDecoration d) => d.color, 'color', XkColor.ok),
     );
 
     final RenderBox fill = tester.renderObject(
-      find.byKey(const ValueKey<String>('xk-tactile-primary-fill')).first,
+      find.byKey(const ValueKey<String>('xk-ds-primary-fill')).first,
     );
     expect(fill.size.width, greaterThan(40));
     expect(fill.size.height, greaterThan(24));
@@ -182,7 +182,7 @@ void main() {
       );
       final double scale = image.width / 1440;
       final Finder primaryFill = find
-          .byKey(const ValueKey<String>('xk-tactile-primary-fill'))
+          .byKey(const ValueKey<String>('xk-ds-primary-fill'))
           .first;
       final Offset fillSample =
           tester.getTopLeft(primaryFill) + const Offset(10, 8);
@@ -196,7 +196,7 @@ void main() {
       expect(
         primary[0] + primary[1] + primary[2],
         greaterThan(500),
-        reason: 'primary center must be TACTILE ice #CFE3F5, not aqua gem or #000, got $primary',
+        reason: 'primary center must be DS ice #CFE3F5, not aqua gem or #000, got $primary',
       );
       expect(primary[0], greaterThan(150), reason: 'ice R too low: $primary');
       expect(primary[1], greaterThan(170), reason: 'ice G too low: $primary');
@@ -279,7 +279,7 @@ void main() {
     try {
     await pumpMatrix(tester, size: const Size(1440, 900), dark: true);
     final RenderBox fill = tester.renderObject(
-      find.byKey(const ValueKey<String>('xk-tactile-primary-fill')).first,
+      find.byKey(const ValueKey<String>('xk-ds-primary-fill')).first,
     );
     expect(fill.size.width, greaterThan(40));
     final ui.Image image = await _shot(tester, find.byKey(const ValueKey<String>('matrix')));

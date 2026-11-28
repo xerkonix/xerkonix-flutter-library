@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../palette/color.dart';
 
-/// Radius tokens from TACTILE (`--r-panel/card/inset/ctl/tag/graphic`).
+/// Radius tokens from DS (`--r-panel/card/inset/ctl/tag/graphic`).
 ///
 /// 11 / 11 / 8 / 7 / 6. Graphic 10, mobile 8. No pill (980/999).
 class XkRadius {

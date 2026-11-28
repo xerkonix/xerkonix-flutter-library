@@ -4,7 +4,7 @@ import 'package:xerkonix_design_system/xerkonix_design_system.dart';
 /// Product screen v4 first-impression spots for review captures.
 ///
 /// `#/app-surface?spot=login|empty|dashboard|complete&theme=light|dark`.
-/// The page builds its own [XkTactileTheme] so the legacy example theme does
+/// The page builds its own [XkDsTheme] so the legacy example theme does
 /// not leak in.
 class AppSurfacePage extends StatefulWidget {
   const AppSurfacePage({super.key, required this.spot, required this.dark});
@@ -35,7 +35,7 @@ class _AppSurfacePageState extends State<AppSurfacePage> {
 
   @override
   Widget build(BuildContext context) {
-    final ThemeData theme = XkTactileTheme.themeData(
+    final ThemeData theme = XkDsTheme.themeData(
       widget.dark ? Brightness.dark : Brightness.light,
     );
     return Theme(
@@ -43,7 +43,7 @@ class _AppSurfacePageState extends State<AppSurfacePage> {
       child: Builder(
         builder: (BuildContext context) {
           final bool wide = MediaQuery.sizeOf(context).width >= 900;
-          final Widget body = XkTactileRouteFade(
+          final Widget body = XkDsRouteFade(
             child: SingleChildScrollView(
               padding: EdgeInsets.symmetric(
                 horizontal: wide ? 40 : 16,
@@ -117,7 +117,7 @@ class _AppSurfacePageState extends State<AppSurfacePage> {
   // (`.app-intro`) was retired on 2026-10-01.
   Widget _wide({required Widget child}) => SizedBox(
         width: double.infinity,
-        child: XkTactileSurface(
+        child: XkDsSurface(
           padding: const EdgeInsets.all(24),
           child: child,
         ),
@@ -136,22 +136,22 @@ class _AppSurfacePageState extends State<AppSurfacePage> {
     }
   }
 
-  XkTactileTokens _t(BuildContext context) =>
-      XkTactileTokens.of(Theme.of(context).brightness);
+  XkDsTokens _t(BuildContext context) =>
+      XkDsTokens.of(Theme.of(context).brightness);
 
   TextStyle _title(BuildContext context) =>
-      XkTactileType.display(color: _t(context).ink);
+      XkDsType.display(color: _t(context).ink);
 
   Widget _label(BuildContext context, String text) {
-    return Text(text, style: XkTactileType.label(color: _t(context).muted));
+    return Text(text, style: XkDsType.label(color: _t(context).muted));
   }
 
   Widget _body(BuildContext context, String text) {
-    return Text(text, style: XkTactileType.body(color: _t(context).muted));
+    return Text(text, style: XkDsType.body(color: _t(context).muted));
   }
 
   Widget _login(BuildContext context) {
-    final XkTactileTokens t = XkTactileTokens.of(Theme.of(context).brightness);
+    final XkDsTokens t = XkDsTokens.of(Theme.of(context).brightness);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
@@ -172,12 +172,12 @@ class _AppSurfacePageState extends State<AppSurfacePage> {
                   runSpacing: 12,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: <Widget>[
-                    XkTactilePrimaryButton(
+                    XkDsPrimaryButton(
                       onPressed: () {},
                       child: const Text('계속'),
                     ),
-                    XkTactileButton(
-                      kind: XkTactileButtonKind.quiet,
+                    XkDsButton(
+                      kind: XkDsButtonKind.quiet,
                       onPressed: () {},
                       child: const Text('다른 방법'),
                     ),
@@ -189,12 +189,12 @@ class _AppSurfacePageState extends State<AppSurfacePage> {
           ),
         ),
         const SizedBox(height: 16),
-        XkTactileSurface(
+        XkDsSurface(
           padding: const EdgeInsets.all(20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Text('이메일', style: XkTactileType.label(color: t.muted)),
+              Text('이메일', style: XkDsType.label(color: t.muted)),
               const SizedBox(height: 8),
               const TextField(
                 decoration: InputDecoration(hintText: 'name@example.com'),
@@ -218,7 +218,7 @@ class _AppSurfacePageState extends State<AppSurfacePage> {
             const SizedBox(height: 12),
             _body(context, '첫 프로젝트를 만들면 여기에 표시됩니다.'),
             const SizedBox(height: 24),
-            XkTactilePrimaryButton(
+            XkDsPrimaryButton(
               onPressed: () {},
               child: const Text('새 프로젝트'),
             ),
@@ -229,26 +229,26 @@ class _AppSurfacePageState extends State<AppSurfacePage> {
   }
 
   Widget _dashboard(BuildContext context) {
-    final XkTactileTokens t = XkTactileTokens.of(Theme.of(context).brightness);
-    final XkTactileAppSurface s = XkTactileAppSurface.of(context);
+    final XkDsTokens t = XkDsTokens.of(Theme.of(context).brightness);
+    final XkDsAppSurface s = XkDsAppSurface.of(context);
     Widget metric(String name, String value, String unit) => Expanded(
-          child: XkTactileSurface(
+          child: XkDsSurface(
             padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Text(name, style: XkTactileType.label(color: t.muted)),
+                Text(name, style: XkDsType.label(color: t.muted)),
                 const SizedBox(height: 6),
                 Text.rich(
                   TextSpan(
                     children: <InlineSpan>[
                       TextSpan(
                         text: value,
-                        style: XkTactileType.display(color: s.keyMetric),
+                        style: XkDsType.display(color: s.keyMetric),
                       ),
                       TextSpan(
                         text: ' $unit',
-                        style: XkTactileType.body(color: t.muted),
+                        style: XkDsType.body(color: t.muted),
                       ),
                     ],
                   ),
@@ -289,7 +289,7 @@ class _AppSurfacePageState extends State<AppSurfacePage> {
                     const SizedBox(width: 6),
                     Text(
                       '현재',
-                      style: XkTactileType.label(color: s.selectedCue),
+                      style: XkDsType.label(color: s.selectedCue),
                     ),
                   ],
                 ),
@@ -308,37 +308,37 @@ class _AppSurfacePageState extends State<AppSurfacePage> {
           ],
         ),
         const SizedBox(height: 16),
-        XkTactileHumanReview(
+        XkDsHumanReview(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Text(
                 '확인 필요 · 금액 차이',
-                style: XkTactileType.label(color: s.humanReviewLabel),
+                style: XkDsType.label(color: s.humanReviewLabel),
               ),
               const SizedBox(height: 6),
               Text(
                 '인보이스 합계와 입력값이 다릅니다.',
-                style: XkTactileType.body(color: t.ink),
+                style: XkDsType.body(color: t.ink),
               ),
             ],
           ),
         ),
         const SizedBox(height: 16),
         // One of the two emphasis-dark bands (DS §5): the footer.
-        XkTactileEmphasisDark(
-          kind: XkTactileEmphasisDarkKind.footer,
+        XkDsEmphasisDark(
+          kind: XkDsEmphasisDarkKind.footer,
           child: Builder(
             builder: (BuildContext context) {
-              const XkTactileTokens d = XkTactileTokens.dark;
+              const XkDsTokens d = XkDsTokens.dark;
               return Wrap(
                 spacing: 16,
                 runSpacing: 12,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: <Widget>[
-                  Text('XERKONIX', style: XkTactileType.label(color: d.ink)),
-                  Text('© 2026', style: XkTactileType.body(color: d.muted)),
-                  XkTactilePrimaryButton(
+                  Text('XERKONIX', style: XkDsType.label(color: d.ink)),
+                  Text('© 2026', style: XkDsType.body(color: d.muted)),
+                  XkDsPrimaryButton(
                     onPressed: () {},
                     child: const Text('문의'),
                   ),
@@ -364,7 +364,7 @@ class _AppSurfacePageState extends State<AppSurfacePage> {
             const SizedBox(height: 12),
             _body(context, '영수증은 등록한 이메일로 보냈습니다.'),
             const SizedBox(height: 24),
-            XkTactilePrimaryButton(
+            XkDsPrimaryButton(
               onPressed: () {},
               child: const Text('영수증 보기'),
             ),

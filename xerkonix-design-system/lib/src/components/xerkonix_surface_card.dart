@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../tactile/tactile_surface.dart';
+import '../ds/ds_surface.dart';
 
 /// A flat rounded group. [onTap] adds keyboard and pointer interaction.
 ///
@@ -21,8 +21,8 @@ class XkCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return XkTactileSurface(
-      role: XkTactileSurfaceRole.information,
+    return XkDsSurface(
+      role: XkDsSurfaceRole.information,
       padding: padding ?? const EdgeInsets.all(16),
       width: double.infinity,
       onTap: onTap,

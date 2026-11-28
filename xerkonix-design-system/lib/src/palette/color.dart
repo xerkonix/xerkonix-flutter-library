@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-/// XERKONIX TACTILE color tokens. Hex comes from `tokens.css` (sibling file or
+/// XERKONIX DS color tokens. Hex comes from `tokens.css` (sibling file or
 /// `test/fixtures/tokens.css` copy). Package version is pubspec; contract
 /// version is the tokens.css header. Do not paste draft hex into this file.
 ///

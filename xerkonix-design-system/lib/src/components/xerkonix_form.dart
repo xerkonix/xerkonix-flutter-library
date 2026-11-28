@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../icons/xerkonix_icon.dart';
-import '../tactile/tactile_field.dart';
-import '../tactile/tactile_tokens.dart';
-import '../tactile/tactile_type.dart';
+import '../ds/ds_field.dart';
+import '../ds/ds_tokens.dart';
+import '../ds/ds_type.dart';
 
 class XkSelectOption<T> {
   const XkSelectOption({required this.value, required this.label});
@@ -12,7 +12,7 @@ class XkSelectOption<T> {
   final String label;
 }
 
-/// Public text field. Delegates to [XkTactileField] (external label, input
+/// Public text field. Delegates to [XkDsField] (external label, input
 /// fill, r10) — not `_InsetWell` / [XkGlass] action.
 class XkTextInputField extends StatelessWidget {
   const XkTextInputField({
@@ -53,7 +53,7 @@ class XkTextInputField extends StatelessWidget {
         enabled: enabled,
         keyboardType: keyboardType,
         onChanged: onChanged,
-        decoration: XkTactileField.inputDecoration(hintText: hintText).copyWith(
+        decoration: XkDsField.inputDecoration(hintText: hintText).copyWith(
           contentPadding: contentPadding,
         ),
       ),
@@ -101,7 +101,7 @@ class XkTextAreaField extends StatelessWidget {
         enabled: enabled,
         onChanged: onChanged,
         maxLines: maxLines,
-        decoration: XkTactileField.inputDecoration(hintText: hintText).copyWith(
+        decoration: XkDsField.inputDecoration(hintText: hintText).copyWith(
           contentPadding: contentPadding,
         ),
       ),
@@ -136,7 +136,7 @@ class XkSelectField<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final XkTactileTokens t = XkTactileTokens.of(Theme.of(context).brightness);
+    final XkDsTokens t = XkDsTokens.of(Theme.of(context).brightness);
     return _DelegatedField(
       label: label,
       helperText: helperText,
@@ -164,7 +164,7 @@ class XkSelectField<T> extends StatelessWidget {
             )
             .toList(),
         onChanged: enabled ? onChanged : null,
-        decoration: XkTactileField.inputDecoration().copyWith(
+        decoration: XkDsField.inputDecoration().copyWith(
           contentPadding: contentPadding,
         ),
       ),
@@ -191,11 +191,11 @@ class _DelegatedField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final XkTactileTokens t = XkTactileTokens.of(Theme.of(context).brightness);
+    final XkDsTokens t = XkDsTokens.of(Theme.of(context).brightness);
     final String? error = errorText?.trim();
     final bool invalid = error != null && error.isNotEmpty;
     final String? helper = helperText?.trim();
-    final Widget field = XkTactileField(
+    final Widget field = XkDsField(
       label: label.trim().isEmpty ? null : label,
       enabled: enabled,
       error: invalid,
@@ -213,7 +213,7 @@ class _DelegatedField extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           below,
-          style: XkTactileType.label(color: invalid ? t.accentDeep : t.muted),
+          style: XkDsType.label(color: invalid ? t.accentDeep : t.muted),
         ),
       ],
     );

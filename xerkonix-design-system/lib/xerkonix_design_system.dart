@@ -20,8 +20,8 @@ export 'src/components/xerkonix_neumorphic.dart';
 // Motion - Animation components
 export 'src/motion/xerkonix_motion.dart';
 
-// TACTILE consume primitives (CSS `.btn-primary` / surface roles / type)
-export 'src/tactile/tactile.dart';
+// DS consume primitives (CSS `.btn-primary` / surface roles / type)
+export 'src/ds/ds.dart';
 
 // Components - Reusable UI Components
 export 'src/components/xerkonix_button.dart';

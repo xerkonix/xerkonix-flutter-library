@@ -73,7 +73,7 @@ void main() {
   testWidgets('필드에서 순방향 Tab 이 워드마크 링까지 간다', (WidgetTester tester) async {
     int opened = 0;
     final FocusNode fieldNode = FocusNode(
-      onKeyEvent: XkTactileField.tabMovesToNeighbor,
+      onKeyEvent: XkDsField.tabMovesToNeighbor,
     );
     addTearDown(fieldNode.dispose);
     await tester.pumpWidget(

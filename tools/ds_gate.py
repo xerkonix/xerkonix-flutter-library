@@ -2,7 +2,7 @@
 # ruff: noqa: E501
 """DS 파리티 게이트 — 정적 HTML/CSS 표면이 디자인 계약에서 이탈하지 않게 막는다.
 
-계약 스크립트는 xerkonix-ds-design/tools/ds_gate.py, 리포별 설정은
+계약 스크립트는 xerkonix-design-system/tools/design_gate.py, 리포별 설정은
 ds_gate.json. 소비 리포에는 이 파일을 그대로 복사하고, 달라지는 것(검사
 대상 glob·미러 목록·예외 목록)은 옆의 ds_gate.json 에만 적는다.
 
@@ -10,7 +10,7 @@ ds_gate.json. 소비 리포에는 이 파일을 그대로 복사하고, 달라�
   python3 tools/ds_gate.py --verbose
   python3 tools/ds_gate.py --selftest
 
-검사는 DS.md 를 정적 범위에서 집행한다. 썸네일·워드마크 가리기·axe 는
+검사는 DESIGN-SYSTEM.md 를 정적 범위에서 집행한다. 썸네일·워드마크 가리기·axe 는
 이 스크립트가 돌리지 않는다(단계 보고에서 해당 없음으로 적는다).
 
 v4.3.0 어휘: 무채색 캔버스/잉크, 작은 아쿠아 포인트, 검정 역상 면, 얇은 유리 역할.
@@ -1393,7 +1393,7 @@ def main() -> int:
         print(f"\n실패 {len(findings)}건 — DS 계약({EXPECT_VERSION}) 이탈:")
         for f in findings:
             print(f"  {f}")
-        print("\n값: tokens.css · 계약: DS.md")
+        print("\n값: tokens.css · 계약: DESIGN-SYSTEM.md")
         return 1
     print("통과 — DS 파리티 이상 없음")
     return 0

@@ -19,8 +19,8 @@ void main() {
     });
 
     test('constructs with tag', () {
-      const log = XkLog.tagged('Cosentio');
-      expect(log.tag, 'Cosentio');
+      const log = XkLog.tagged('MyApp');
+      expect(log.tag, 'MyApp');
     });
 
     test('per-instance minLevel overrides default', () {
@@ -43,7 +43,7 @@ void main() {
 
     test('logging calls do not throw and respect gating', () {
       XkLog.defaultMinLevel = XkLogLevel.warning;
-      const log = XkLog.tagged('Cosentio');
+      const log = XkLog.tagged('MyApp');
       // Below threshold -> suppressed, but must not throw.
       expect(() => log.v('verbose'), returnsNormally);
       expect(() => log.d('debug'), returnsNormally);

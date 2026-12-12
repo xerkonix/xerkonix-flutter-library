@@ -10,7 +10,7 @@ import 'tactile_type.dart';
 /// Hover `translateY(-2px)`, `:active` `translateY(0)` (hover chrome stays),
 /// focus-visible outline 3 / offset 4 (no layout growth), disabled 40%,
 /// flat monochrome fill. `min-height` 46, not a fixed
-/// height — text scale / wrap can grow. Not CosentioRaise.sm.
+/// height — text scale / wrap can grow.
 ///
 /// Inside an emphasis-dark band ([XkTactileEmphasisDark]) the face inverts
 /// through the dark token block (`--primary-base` / `--primary-text`) — web

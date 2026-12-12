@@ -15,7 +15,7 @@ import 'tactile_tokens.dart';
 
 /// Which of the two emphasis-dark bands (DS §5) a [XkTactileEmphasisDark] is.
 enum XkTactileEmphasisDarkKind {
-  /// The coSchema canvas focus panel — web `.app-canvas-focus[data-theme=dark]`
+  /// The canvas focus panel — web `.app-canvas-focus[data-theme=dark]`
   /// (`emphasisDarkCanvas`). Only the working surface is dark; the panels,
   /// navigation and results around it stay light.
   canvasFocus,
@@ -27,7 +27,7 @@ enum XkTactileEmphasisDarkKind {
 
 /// Emphasis-dark band — web `[data-theme="dark"]` scoped to one element.
 ///
-/// **Two places only**: the coSchema canvas focus panel and the footer
+/// **Two places only**: the canvas focus panel and the footer
 /// (`emphasisDarkCanvas` / `emphasisDarkFooter` in the mapping table). No
 /// other dark face: not a hero, a card, a login or a dashboard head.
 ///

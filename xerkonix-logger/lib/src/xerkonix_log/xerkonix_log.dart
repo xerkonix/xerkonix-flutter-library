@@ -9,7 +9,7 @@ import 'xerkonix_log_level.dart';
 /// This is additive: the original [Logger] / [LoggerUtil] APIs keep working
 /// unchanged. [XkLog] adds three things product apps were previously hand-rolling:
 ///
-///  * **Tag/prefix support** — messages are prefixed like `[Cosentio] …`, either
+///  * **Tag/prefix support** — messages are prefixed like `[MyApp] …`, either
 ///    via [XkLog.tagged] or the per-call `tag:` parameter.
 ///  * **Release/debug gating** — a configurable [minLevel] that, by default,
 ///    suppresses `verbose`/`debug` output when [kReleaseMode] is `true`.
@@ -18,8 +18,8 @@ import 'xerkonix_log_level.dart';
 ///
 /// Example:
 /// ```dart
-/// final log = XkLog.tagged('Cosentio');
-/// log.d('starting up');           // -> "[Cosentio] starting up" (debug only)
+/// final log = XkLog.tagged('MyApp');
+/// log.d('starting up');           // -> "[MyApp] starting up" (debug only)
 /// log.e('boom', tag: 'Payment');  // -> "[Payment] boom"
 /// ```
 class XkLog {

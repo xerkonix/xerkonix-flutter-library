@@ -20,7 +20,7 @@ void main() {
     });
 
     test('custom header defaults to empty scheme', () {
-      const config = XkHttpConfig(authHeaderName: 'x-cosentio-account-session');
+      const config = XkHttpConfig(authHeaderName: 'x-app-session');
       expect(config.effectiveAuthHeaderScheme, '');
     });
 
@@ -77,7 +77,7 @@ void main() {
         resp().process(http.Response(
           jsonEncode(<String, dynamic>{
             'error': <String, dynamic>{
-              'code': 'COSENTIO_QUOTA_EXCEEDED',
+              'code': 'XK_QUOTA_EXCEEDED',
               'detail': 'quota exhausted',
               'metadata': <String, dynamic>{'remaining': 0},
             },
@@ -87,7 +87,7 @@ void main() {
         fail('expected XkException');
       } on XkException catch (e) {
         expect(e.xkError.statusCode, 402);
-        expect(e.xkError.code, 'COSENTIO_QUOTA_EXCEEDED');
+        expect(e.xkError.code, 'XK_QUOTA_EXCEEDED');
         expect(e.xkError.metadata['remaining'], 0);
       }
     });
@@ -120,11 +120,11 @@ void main() {
       });
       final client = XkInterceptedClient(
         inner: mock,
-        config: const XkHttpConfig(authHeaderName: 'x-cosentio-account-session'),
+        config: const XkHttpConfig(authHeaderName: 'x-app-session'),
         getAuthToken: () => 'SESSION123',
       );
       await client.get(Uri.parse('https://api.x.com/api/v1/home'));
-      expect(seen?['x-cosentio-account-session'], 'SESSION123');
+      expect(seen?['x-app-session'], 'SESSION123');
     });
 
     test('captures rotating token from response header', () async {
@@ -133,12 +133,12 @@ void main() {
         return http.Response(
           '{}',
           200,
-          headers: <String, String>{'x-cosentio-account-session': 'ROTATED'},
+          headers: <String, String>{'x-app-session': 'ROTATED'},
         );
       });
       final client = XkInterceptedClient(
         inner: mock,
-        config: const XkHttpConfig(authHeaderName: 'x-cosentio-account-session'),
+        config: const XkHttpConfig(authHeaderName: 'x-app-session'),
         onSessionToken: (String t) => captured = t,
       );
       await client.get(Uri.parse('https://api.x.com/api/v1/home'));
@@ -150,15 +150,15 @@ void main() {
       var refreshCalls = 0;
       final mock = MockClient((http.Request req) async {
         calls++;
-        final String auth = req.headers['x-cosentio-account-session'] ?? '';
+        final String auth = req.headers['x-app-session'] ?? '';
         if (auth == 'NEW') {
           return http.Response('{"ok":true}', 200);
         }
-        return http.Response('{"error":{"code":"COSENTIO_AUTH_INVALID_TOKEN"}}', 401);
+        return http.Response('{"error":{"code":"XK_UNAUTHORIZED"}}', 401);
       });
       final client = XkInterceptedClient(
         inner: mock,
-        config: const XkHttpConfig(authHeaderName: 'x-cosentio-account-session'),
+        config: const XkHttpConfig(authHeaderName: 'x-app-session'),
         getAuthToken: () => 'OLD',
         getRefreshToken: () => 'REFRESH',
         refresh: (String r) async {
@@ -212,12 +212,12 @@ void main() {
         () async {
       String? persisted;
       final mock = MockClient((http.Request req) async {
-        final String auth = req.headers['x-cosentio-account-session'] ?? '';
+        final String auth = req.headers['x-app-session'] ?? '';
         return http.Response('{}', auth == 'NEW' ? 200 : 401);
       });
       final client = XkInterceptedClient(
         inner: mock,
-        config: const XkHttpConfig(authHeaderName: 'x-cosentio-account-session'),
+        config: const XkHttpConfig(authHeaderName: 'x-app-session'),
         getAuthToken: () => 'OLD',
         getRefreshToken: () => 'REFRESH',
         refresh: (String r) async => 'NEW',
@@ -232,13 +232,13 @@ void main() {
         () async {
       var refreshCalls = 0;
       final mock = MockClient((http.Request req) async {
-        final String auth = req.headers['x-cosentio-account-session'] ?? '';
+        final String auth = req.headers['x-app-session'] ?? '';
         if (auth == 'NEW') return http.Response('{"ok":true}', 200);
         return http.Response('{}', 401);
       });
       final client = XkInterceptedClient(
         inner: mock,
-        config: const XkHttpConfig(authHeaderName: 'x-cosentio-account-session'),
+        config: const XkHttpConfig(authHeaderName: 'x-app-session'),
         getAuthToken: () => 'OLD',
         getRefreshToken: () => 'REFRESH',
         refresh: (String r) async {
@@ -262,11 +262,11 @@ void main() {
     test('builds config with baseUrl and options', () {
       final xkHttp = XkHttpUtils.generateHttpFromBaseUrl(
         baseUrl: 'https://api.x.com/api/v1',
-        authHeaderName: 'x-cosentio-account-session',
+        authHeaderName: 'x-app-session',
         unwrapDataEnvelope: true,
       );
       expect(xkHttp.config.baseUrl, 'https://api.x.com/api/v1');
-      expect(xkHttp.config.authHeaderName, 'x-cosentio-account-session');
+      expect(xkHttp.config.authHeaderName, 'x-app-session');
       expect(xkHttp.config.unwrapDataEnvelope, isTrue);
     });
   });

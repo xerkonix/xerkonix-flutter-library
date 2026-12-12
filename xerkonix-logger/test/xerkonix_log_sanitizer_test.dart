@@ -8,12 +8,12 @@ void main() {
       final masked = XkLogSanitizer.sanitizeHeaders(<String, String>{
         'Authorization': 'Bearer super-secret-jwt',
         'Cookie': 'sid=abc123',
-        'x-cosentio-account-session': 'SESSION123',
+        'x-app-session': 'SESSION123',
         'Content-Type': 'application/json',
       });
       expect(masked['Authorization'], XkLogSanitizer.redacted);
       expect(masked['Cookie'], XkLogSanitizer.redacted);
-      expect(masked['x-cosentio-account-session'], XkLogSanitizer.redacted);
+      expect(masked['x-app-session'], XkLogSanitizer.redacted);
       // Non-sensitive header preserved.
       expect(masked['Content-Type'], 'application/json');
     });

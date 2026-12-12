@@ -11,7 +11,7 @@ PROVENANCE.json are not a finished apply.
 This is not tools/tactile_gate.json — that file only checks CSS fixtures.
 
   python3 tools/sync_tactile_dart.py --write --dest <consumer-tactile-dir>
-  python3 tools/sync_tactile_dart.py --write --consumer cotact --workspace <ws>
+  python3 tools/sync_tactile_dart.py --write --consumer xerkonix-project-boilerplate --workspace <ws>
   python3 tools/sync_tactile_dart.py --check --dest <consumer-tactile-dir>
   python3 tools/sync_tactile_dart.py --selftest
 """
@@ -191,7 +191,7 @@ def main() -> int:
     parser.add_argument(
         "--workspace",
         type=Path,
-        help="sibling workspace that contains cotact/ concierge/ …",
+        help="sibling workspace that contains xerkonix-project-boilerplate/ …",
     )
     args = parser.parse_args()
     if args.write and args.check:

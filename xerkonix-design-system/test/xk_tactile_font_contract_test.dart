@@ -106,7 +106,7 @@ void main() {
       return item.allMatches(text).map((RegExpMatch m) => m.group(1)!).toList();
     }
 
-    for (final String consumer in <String>['cotact', 'concierge']) {
+    for (final String consumer in consumers.keys) {
       test('$consumer: 매니페스트 모양이 로더 경로와 맞고, 형제 리포가 있으면 사본·pubspec 도 맞다', () {
         final Map<String, dynamic> spec = consumers[consumer] as Map<String, dynamic>;
         final String app = spec['app'] as String;

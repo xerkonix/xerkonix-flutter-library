@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## 1.2.0 (BREAKING)
+
+### Removed
+- `XkMessageRegistry.koreanMessages` / `XkMessageRegistry.korean()` no longer
+  bundle the product-specific `COSENTIO_*` codes (40 entries). The default table
+  now holds only the package's synthetic network codes (`XK_NETWORK_TIMEOUT`,
+  `XK_NETWORK_UNKNOWN`) plus the HTTP-status fallbacks. Apps that relied on a
+  `COSENTIO_*` entry should `registerCodes` their own table.
+
 ## 1.1.0
 
 ### Added

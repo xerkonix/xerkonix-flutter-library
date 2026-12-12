@@ -10,7 +10,7 @@ class XkError extends Error {
   }) : metadata = metadata ?? const <String, dynamic>{};
 
   /// Business error code used for message-registry lookup (e.g.
-  /// `COSENTIO_GUEST_LIMIT_REACHED`). Preserved verbatim for hooks/adapters.
+  /// `XK_QUOTA_EXCEEDED`). Preserved verbatim for hooks/adapters.
   final String? code;
   final String? type;
   final String? message;

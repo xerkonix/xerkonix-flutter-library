@@ -40,7 +40,7 @@ class XkHttpConfig {
   final String? baseUrl;
 
   /// The header NAME to carry the auth token. Defaults to `Authorization`, but
-  /// can be a custom header like `x-cosentio-account-session`.
+  /// can be a custom header like `x-app-session`.
   final String authHeaderName;
 
   /// The scheme/prefix placed before the token in [authHeaderName]. When `null`

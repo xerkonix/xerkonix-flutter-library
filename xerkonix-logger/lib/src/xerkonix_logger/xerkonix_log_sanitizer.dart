@@ -29,7 +29,6 @@ class XkLogSanitizer {
     'x-refresh-token',
     'refresh-token',
     'x-session-token',
-    'x-cosentio-account-session',
     'x-csrf-token',
     'x-xsrf-token',
   };

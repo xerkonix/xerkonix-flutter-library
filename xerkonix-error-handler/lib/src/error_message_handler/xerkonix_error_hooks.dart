@@ -13,13 +13,13 @@ typedef XkErrorHook = FutureOr<bool?> Function(XkError error, Object? context);
 /// A registry of on-code / on-status side-effect hooks.
 ///
 /// This is the *hook surface* only — the package wires no product behaviour.
-/// Apps register hooks so that, for example, `GUEST_LIMIT_REACHED` can pop a
+/// Apps register hooks so that, for example, `XK_QUOTA_EXCEEDED` can pop a
 /// toast and navigate, or `401` can trigger a refresh-and-retry — all without
 /// product-specific branching leaking into the shared client/error layer.
 ///
 /// ```dart
 /// final hooks = XkErrorHooks()
-///   ..onCode('COSENTIO_GUEST_LIMIT_REACHED', (e, ctx) { showSignupToast(); return false; })
+///   ..onCode('XK_QUOTA_EXCEEDED', (e, ctx) { showUpgradeToast(); return false; })
 ///   ..onStatus(401, (e, ctx) async => await refreshSession()); // retry
 ///
 /// final retry = await hooks.dispatch(error);

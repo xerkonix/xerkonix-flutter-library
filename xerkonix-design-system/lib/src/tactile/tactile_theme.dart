@@ -9,7 +9,7 @@ import 'tactile_tokens.dart';
 /// Material slot → TACTILE CSS role. Owner of app ThemeData chrome.
 ///
 /// Hex lives in [XkTactileTokens] (from `tactile/tokens.css`). This file does
-/// not invent colors. Product `_tokens.dart` / CosentioTokens ledgers stay
+/// not invent colors. Product `_tokens.dart` ledgers stay
 /// generated or brand-parity copies — do not hand-edit those to retarget paint.
 ///
 /// Mapping table: `tools/tactile_theme_roles.json`

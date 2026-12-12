@@ -1,6 +1,6 @@
 name: xerkonix_error_handler
 description: A comprehensive error and exception handling package for Flutter applications. Provides structured error types, custom exceptions, error message handlers, and UI components (dialogs, toasts) for consistent error management across applications.
-version: 1.1.0
+version: 1.2.0
 repository: https://github.com/xerkonix/xerkonix-flutter-library/tree/main/xerkonix-error-handler
 issue_tracker: https://github.com/xerkonix/xerkonix-flutter-library/issues
 

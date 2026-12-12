@@ -12,8 +12,7 @@ OverlayEntry? _activeXkToast;
 /// top, not the bottom). Tap to dismiss; auto-dismisses after a few seconds.
 /// Set [isError] for failures so they show in the error (warn) color.
 ///
-/// Falls back to a [SnackBar] when no [Overlay] is available. Covers the
-/// product `showCosentioToast`.
+/// Falls back to a [SnackBar] when no [Overlay] is available.
 void showXkToast(BuildContext context, String message, {bool isError = false}) {
   final bool isDark = Theme.of(context).brightness == Brightness.dark;
   final OverlayState? overlay = Overlay.maybeOf(context, rootOverlay: true);

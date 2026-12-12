@@ -1,12 +1,12 @@
 # xerkonix_error_handler
 
-Flutter 애플리케이션용 에러/예외 처리 패키지. 구조화된 에러 타입, 커스텀 예외, 메시지 핸들러, 그리고 다이얼로그/토스트 UI 컴포넌트를 제공한다. 현재 버전은 **1.1.0**.
+Flutter 애플리케이션용 에러/예외 처리 패키지. 구조화된 에러 타입, 커스텀 예외, 메시지 핸들러, 그리고 다이얼로그/토스트 UI 컴포넌트를 제공한다. 현재 버전은 **1.2.0**.
 
 ## 설치
 
 ```yaml
 dependencies:
-  xerkonix_error_handler: ^1.1.0
+  xerkonix_error_handler: ^1.2.0
   xerkonix_logger: ^1.1.0
 ```
 

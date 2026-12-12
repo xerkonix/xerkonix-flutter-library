@@ -3,8 +3,7 @@ import 'package:flutter/material.dart';
 import '../icons/xerkonix_icon.dart';
 import '../palette/color.dart';
 
-/// A chevron-left text button used to navigate back. Covers the product
-/// `CosentioBackButton`.
+/// A chevron-left text button used to navigate back.
 class XkBackButton extends StatelessWidget {
   const XkBackButton({
     super.key,

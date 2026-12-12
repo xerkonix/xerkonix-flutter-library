@@ -11,11 +11,11 @@ void main() {
   group('XkError metadata/statusCode/code', () {
     test('carries metadata and statusCode', () {
       final error = XkError(
-        code: 'COSENTIO_QUOTA_EXCEEDED',
+        code: 'XK_QUOTA_EXCEEDED',
         statusCode: 402,
         metadata: <String, dynamic>{'remaining': 0},
       );
-      expect(error.code, 'COSENTIO_QUOTA_EXCEEDED');
+      expect(error.code, 'XK_QUOTA_EXCEEDED');
       expect(error.statusCode, 402);
       expect(error.metadata['remaining'], 0);
     });
@@ -51,11 +51,11 @@ void main() {
     test('maps known codes to subtypes and preserves status/metadata', () {
       final e = XkErrors.fromStatusCode(
         429,
-        code: 'COSENTIO_RATE_LIMITED',
+        code: 'XK_RATE_LIMITED',
         metadata: <String, dynamic>{'retryAfter': 5},
       );
       expect(e.statusCode, 429);
-      expect(e.code, 'COSENTIO_RATE_LIMITED');
+      expect(e.code, 'XK_RATE_LIMITED');
       expect(e.metadata['retryAfter'], 5);
     });
 
@@ -101,18 +101,18 @@ void main() {
       final e = XkErrorNormalizer.fromEnvelope(
         <String, dynamic>{
           'error': <String, dynamic>{
-            'code': 'COSENTIO_GUEST_LIMIT_REACHED',
+            'code': 'XK_QUOTA_EXCEEDED',
             'title': '한도 초과',
-            'detail': '비회원 무료 분석을 모두 사용했어요.',
+            'detail': '사용 가능한 크레딧을 모두 사용했어요.',
             'metadata': <String, dynamic>{'limit': 3},
           },
         },
         403,
       );
       expect(e, isNotNull);
-      expect(e!.code, 'COSENTIO_GUEST_LIMIT_REACHED');
+      expect(e!.code, 'XK_QUOTA_EXCEEDED');
       expect(e.statusCode, 403);
-      expect(e.detail, '비회원 무료 분석을 모두 사용했어요.');
+      expect(e.detail, '사용 가능한 크레딧을 모두 사용했어요.');
       expect(e.metadata['limit'], 3);
     });
 
@@ -133,9 +133,21 @@ void main() {
     test('resolves by code first', () {
       final registry = XkMessageRegistry.korean();
       final msg = registry.messageFor(
-        XkError(code: 'COSENTIO_GUEST_LIMIT_REACHED'),
+        XkError(code: XkErrorCodes.networkTimeout, statusCode: 401),
       );
-      expect(msg, contains('비회원'));
+      expect(msg, contains('네트워크 응답 시간'));
+    });
+
+    test('app-registered code wins over status', () {
+      final registry = XkMessageRegistry.korean()
+        ..registerCode(
+          'XK_QUOTA_EXCEEDED',
+          XkErrorMessage(title: '한도', detail: '이번 달 크레딧을 모두 썼어요.'),
+        );
+      final msg = registry.messageFor(
+        XkError(code: 'XK_QUOTA_EXCEEDED', statusCode: 402),
+      );
+      expect(msg, '이번 달 크레딧을 모두 썼어요.');
     });
 
     test('falls back to status when code missing', () {
@@ -158,17 +170,14 @@ void main() {
       expect(msg, registry.fallback.detail);
     });
 
-    test('includes the full COSENTIO_* + admin set', () {
+    test('bundles only the package synthetic network codes', () {
       expect(
-        XkMessageRegistry.koreanMessages.containsKey('COSENTIO_AI_INPUT_EMOJI_ONLY'),
-        isTrue,
+        XkMessageRegistry.koreanMessages.keys.toSet(),
+        <String>{XkErrorCodes.networkTimeout, XkErrorCodes.networkUnknown},
       );
-      expect(
-        XkMessageRegistry.koreanMessages.containsKey('COSENTIO_ADMIN_USER_EMAIL_CONFLICT'),
-        isTrue,
-      );
-      // ~37 COSENTIO_* + admin + network codes.
-      expect(XkMessageRegistry.koreanMessages.length, greaterThanOrEqualTo(37));
+      final registry = XkMessageRegistry.korean();
+      expect(registry.hasCode(XkErrorCodes.networkTimeout), isTrue);
+      expect(registry.hasCode(XkErrorCodes.networkUnknown), isTrue);
     });
 
     test('per-instance registration does not leak globally', () {
@@ -184,12 +193,12 @@ void main() {
     test('dispatches on code and returns retry signal', () async {
       var called = false;
       final hooks = XkErrorHooks()
-        ..onCode('COSENTIO_GUEST_LIMIT_REACHED', (error, ctx) {
+        ..onCode('XK_QUOTA_EXCEEDED', (error, ctx) {
           called = true;
           return false;
         });
       final result = await hooks.dispatch(
-        XkError(code: 'COSENTIO_GUEST_LIMIT_REACHED'),
+        XkError(code: 'XK_QUOTA_EXCEEDED'),
       );
       expect(called, isTrue);
       expect(result, isFalse);

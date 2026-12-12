@@ -20,11 +20,11 @@ void main() {
     test('honours a custom auth header name + bare-token scheme', () {
       final request = XkHttpRequest(
         httpConfig: const XkHttpConfig(
-          authHeaderName: 'x-cosentio-account-session',
+          authHeaderName: 'x-app-session',
         ),
       );
       final headers = request.generateHeaders(token: 'SESSION123');
-      expect(headers['x-cosentio-account-session'], 'SESSION123');
+      expect(headers['x-app-session'], 'SESSION123');
       expect(headers.containsKey('Authorization'), isFalse);
     });
 

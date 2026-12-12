@@ -25,8 +25,8 @@ the directory. The directory string is XkTactileFonts.assetDir, so the
 loader's asset key and the copy location cannot drift apart.
 
   python3 tools/sync_tactile_fonts.py --write --dest <app>/assets/fonts/xk_sans_kr
-  python3 tools/sync_tactile_fonts.py --write --consumer cotact --workspace <ws>
-  python3 tools/sync_tactile_fonts.py --check --consumer cotact --workspace <ws>
+  python3 tools/sync_tactile_fonts.py --write --consumer xerkonix-project-boilerplate --workspace <ws>
+  python3 tools/sync_tactile_fonts.py --check --consumer xerkonix-project-boilerplate --workspace <ws>
   python3 tools/sync_tactile_fonts.py --selftest
 """
 from __future__ import annotations

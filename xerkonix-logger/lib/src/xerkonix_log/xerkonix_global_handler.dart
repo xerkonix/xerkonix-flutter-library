@@ -19,7 +19,7 @@ import 'xerkonix_log.dart';
 ///       WidgetsFlutterBinding.ensureInitialized();
 ///       runApp(const MyApp());
 ///     },
-///     log: XkLog.tagged('Cosentio'),
+///     log: XkLog.tagged('MyApp'),
 ///   );
 /// }
 /// ```

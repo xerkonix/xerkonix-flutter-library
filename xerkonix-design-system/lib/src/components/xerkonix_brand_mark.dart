@@ -48,8 +48,7 @@ class _BrandMarkPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    // Clean geometry on a 96x96 reference grid, stroke 7 (matches the product
-    // CosentioMark geometry but generic).
+    // Clean geometry on a 96x96 reference grid, stroke 7.
     final double s = size.width / 96.0;
     final double stroke = 7 * s;
     final Paint arc = Paint()

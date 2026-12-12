@@ -7,13 +7,13 @@ void main() {
     test('402 is a PaymentRequired (not a re-wrapped base XkError)', () {
       final e = XkErrorNormalizer.fromStatusCode(
         402,
-        code: 'COSENTIO_QUOTA_EXCEEDED',
+        code: 'XK_QUOTA_EXCEEDED',
         metadata: <String, dynamic>{'remaining': 0},
       );
       expect(e, isA<PaymentRequired>());
       expect(e.runtimeType, PaymentRequired);
       expect(e.statusCode, 402);
-      expect(e.code, 'COSENTIO_QUOTA_EXCEEDED');
+      expect(e.code, 'XK_QUOTA_EXCEEDED');
       expect(e.metadata['remaining'], 0);
     });
 
@@ -60,13 +60,13 @@ void main() {
   group('M35 — exception factory forwards caller-supplied error', () {
     test('BadRequestException stores the passed error, not a default', () {
       final custom = XkErrors.badRequest(
-        code: 'COSENTIO_CUSTOM',
+        code: 'XK_BAD_REQUEST',
         detail: 'custom detail',
         metadata: <String, dynamic>{'field': 'email'},
       );
       final ex = XkException.badRequest(xkError: custom);
       expect(identical(ex.xkError, custom), isTrue);
-      expect(ex.xkError.code, 'COSENTIO_CUSTOM');
+      expect(ex.xkError.code, 'XK_BAD_REQUEST');
       expect(ex.xkError.detail, 'custom detail');
       expect(ex.xkError.metadata['field'], 'email');
     });

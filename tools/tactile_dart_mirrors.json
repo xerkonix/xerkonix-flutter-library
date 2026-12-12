@@ -17,12 +17,6 @@
     "tactile_type.dart"
   ],
   "consumers": {
-    "cotact": [
-      "cosentio_app/lib/src/tactile"
-    ],
-    "concierge": [
-      "concierge_app/lib/src/tactile"
-    ],
     "xerkonix-project-boilerplate": [
       "client-boilerplate/flutter/lib/src/tactile"
     ]

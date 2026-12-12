@@ -21,7 +21,7 @@ typedef XkRefreshCallback = Future<String> Function(String refreshToken);
 /// A pluggable [http.BaseClient] wrapper adding:
 ///  * **auth-header injection** using a configurable header name/scheme
 ///    (`Authorization: Bearer …` or a custom header like
-///    `x-cosentio-account-session`),
+///    `x-app-session`),
 ///  * **automatic token refresh + single retry on 401**, with a re-entrancy
 ///    guard and an auth-endpoint skip list (so refresh itself never recurses),
 ///  * **response-header token capture** ([onSessionToken]) for rotating tokens.

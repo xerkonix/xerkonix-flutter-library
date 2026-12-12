@@ -5,9 +5,9 @@ import 'package:flutter/material.dart';
 /// Severity used to colour the toast/snackbar.
 enum XkToastSeverity { error, warning, info }
 
-/// A top-sliding overlay toast with auto-dismiss, at parity with the product's
-/// `showCosentioToast`. Colours are configurable so apps can pass their own
-/// theme tokens (defaults follow Material error/warn semantics).
+/// A top-sliding overlay toast with auto-dismiss. Colours are configurable so
+/// apps can pass their own theme tokens (defaults follow Material error/warn
+/// semantics).
 ///
 /// Prefer the [showXkToast] helper over instantiating this directly.
 class XkErrorToast extends StatefulWidget {
@@ -164,7 +164,7 @@ class _XkErrorToastState extends State<XkErrorToast>
 OverlayEntry? _activeXkToast;
 
 /// Shows a top-sliding [XkErrorToast]. Falls back to a [SnackBar] when no
-/// [Overlay] is available (parity with `showCosentioToast`).
+/// [Overlay] is available.
 void showXkToast(
   BuildContext context,
   String message, {

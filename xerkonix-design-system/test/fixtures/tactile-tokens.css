@@ -282,10 +282,10 @@
   --control-track: var(--faint);
   --input-fill: var(--surface);
   --input-border: var(--line);
-  --primary-text: var(--on-ink);
-  --primary-base: var(--ink);
+  --primary-text: var(--palette-white);
+  --primary-base: var(--cobalt-500);
   --primary-gradient: none;
-  --primary-hover: var(--ink);
+  --primary-hover: var(--cobalt-600);
   --primary-border: transparent;
   --primary-shadow: none;
   --secondary-fill: var(--surface);
@@ -352,7 +352,7 @@
   --line-control: rgba(var(--ink-rgb),.48);
   --hover: rgba(var(--ink-rgb),.05);
   --pressed: rgba(var(--ink-rgb),.09);
-  --selected: rgba(var(--ink-rgb),.07);
+  --selected: var(--cobalt-100);
   --scrim: rgba(var(--ink-rgb),.32);
   --focus: var(--cobalt-500);
   --focus-halo: rgba(55,99,238,.18);
@@ -392,10 +392,10 @@
   --control-track: var(--faint);
   --input-fill: var(--surface);
   --input-border: var(--line);
-  --primary-text: var(--on-ink);
-  --primary-base: var(--ink);
+  --primary-text: var(--palette-white);
+  --primary-base: var(--cobalt-500);
   --primary-gradient: none;
-  --primary-hover: var(--ink);
+  --primary-hover: var(--cobalt-600);
   --primary-border: transparent;
   --primary-shadow: none;
   --secondary-fill: var(--surface);
@@ -462,7 +462,7 @@
   --line-control: rgba(var(--ink-rgb),.42);
   --hover: rgba(var(--ink-rgb),.08);
   --pressed: rgba(var(--ink-rgb),.14);
-  --selected: rgba(var(--ink-rgb),.12);
+  --selected: var(--cobalt-900);
   --scrim: rgba(4,7,14,.6);
   --focus: var(--cobalt-300);
   --focus-halo: rgba(126,162,255,.26);

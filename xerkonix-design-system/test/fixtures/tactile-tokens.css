@@ -240,7 +240,6 @@
   --icon-md: 20px;
   --icon-lg: 24px;
   --stroke: 1.5px;
-  --ring: inset 0 0 0 1px var(--line);
   --depth-from: .965;
   --lens-twinkle: 1400ms;
   --lens-turn: 1820ms;
@@ -328,6 +327,7 @@
   --product-accent-ink: var(--accent-text);
   --glass-light: none;
   --input-shadow: inset 0 0 0 1px var(--line);
+  --ring: inset 0 0 0 1px var(--line);
   --plate-fill: var(--surface);
   --plate-haze: var(--surface);
   --canvas-light: var(--canvas);
@@ -362,6 +362,7 @@
 }
 [data-theme="dark"] {
   color-scheme: dark;
+  --data-grid: var(--line);
   --canvas: var(--n-950);
   --surface: #11151D;
   --surface-raised: var(--surface);
@@ -437,6 +438,7 @@
   --relationship-line: var(--line-strong);
   --product-accent-ink: var(--accent-text);
   --input-shadow: inset 0 0 0 1px var(--line);
+  --ring: inset 0 0 0 1px var(--line);
   --glass-light: none;
   --plate-fill: var(--surface);
   --plate-haze: var(--surface);
